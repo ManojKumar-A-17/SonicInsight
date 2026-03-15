@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* DARK THEME (default) — Inspired by bold black & red aesthetic */
+  :root {
+    --background: 0 0% 5%;
+    --foreground: 0 0% 95%;
+    --card: 0 0% 9%;
+    --card-foreground: 0 0% 95%;
+    --popover: 0 0% 7%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 0 72% 51%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 95%;
+    --muted: 0 0% 13%;
+    --muted-foreground: 0 0% 55%;
+    --accent: 0 72% 51%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 16%;
+    --input: 0 0% 16%;
+    --ring: 0 72% 51%;
+    --radius: 0.75rem;
+
+    --surface: 0 0% 7%;
+    --surface-foreground: 0 0% 95%;
+    --neon-primary: 0 72% 51%;
+    --neon-green: 142 71% 45%;
+    --neon-blue: 217 91% 60%;
+    --neon-pink: 340 82% 52%;
+    --neon-orange: 25 95% 53%;
+    --neon-red: 0 72% 51%;
+
+    --sidebar-background: 0 0% 4%;
+    --sidebar-foreground: 0 0% 55%;
+    --sidebar-primary: 0 72% 51%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 12%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 0 0% 14%;
+    --sidebar-ring: 0 72% 51%;
+  }
+
+  /* LIGHT THEME — Inspired by serene teal waters, soft sky, warm greens */
+  .light {
+    --background: 180 25% 96%;
+    --foreground: 195 40% 12%;
+    --card: 180 20% 99%;
+    --card-foreground: 195 40% 12%;
+    --popover: 180 20% 99%;
+    --popover-foreground: 195 40% 12%;
+    --primary: 174 60% 38%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 180 15% 90%;
+    --secondary-foreground: 195 40% 12%;
+    --muted: 180 12% 92%;
+    --muted-foreground: 195 15% 45%;
+    --accent: 174 60% 38%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 180 15% 85%;
+    --input: 180 15% 85%;
+    --ring: 174 60% 38%;
+
+    --surface: 180 18% 94%;
+    --surface-foreground: 195 40% 12%;
+    --neon-primary: 174 60% 38%;
+    --neon-green: 160 50% 42%;
+    --neon-blue: 195 60% 50%;
+    --neon-pink: 340 60% 55%;
+    --neon-orange: 30 80% 52%;
+    --neon-red: 0 65% 50%;
+
+    --sidebar-background: 180 20% 98%;
+    --sidebar-foreground: 195 15% 45%;
+    --sidebar-primary: 174 60% 38%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 180 15% 92%;
+    --sidebar-accent-foreground: 195 40% 12%;
+    --sidebar-border: 180 15% 88%;
+    --sidebar-ring: 174 60% 38%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-card/40 backdrop-blur-xl border border-border/50;
+  }
+  .glass-strong {
+    @apply bg-card/60 backdrop-blur-2xl border border-border/50;
+  }
+  .neon-glow {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.3), 0 0 60px hsl(var(--primary) / 0.1);
+  }
+  .neon-glow-green {
+    box-shadow: 0 0 20px hsl(var(--neon-green) / 0.3), 0 0 60px hsl(var(--neon-green) / 0.1);
+  }
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--neon-pink)));
+  }
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--neon-pink)));
+  }
+  .gradient-text-hero {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--neon-orange)), hsl(var(--neon-pink)));
+  }
+  .card-hover-glow {
+    @apply transition-all duration-300;
+  }
+  .card-hover-glow:hover {
+    box-shadow: 0 0 30px hsl(var(--primary) / 0.2), 0 8px 32px hsl(var(--primary) / 0.1);
+    border-color: hsl(var(--primary) / 0.5);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.5);
+}
+
+/* Theme-adaptive background image coloring */
+/* Dark mode: shift green to red (hue-rotate ~-120deg) */
+:root .theme-bg-img,
+:root .dark-bg-img {
+  filter: hue-rotate(-120deg) saturate(1.5);
+}
+
+/* Light mode: shift green to teal (slight hue shift + desaturate) */
+.light .theme-bg-img,
+.light .dark-bg-img {
+  filter: hue-rotate(150deg) saturate(0.8) brightness(1.3);
+}
